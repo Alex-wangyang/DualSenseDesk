@@ -41,8 +41,8 @@ test: all
 	xcrun swiftc $(FLAGS) -target $(ARCH)-apple-macos13.0 Sources/Records.swift Sources/Store.swift Sources/USBPairing.swift Sources/DeviceLibrary.swift Sources/LivePad.swift Sources/Preferences.swift Sources/USBPairingSetting.swift Sources/CloudSync.swift Tests/main.swift -o "$(BUILD)/record-tests"
 	"$(BUILD)/record-tests"
 	plutil -lint "$(APP)/Contents/Info.plist" $(STRINGS)
-	lipo -verify_arch arm64 "$(BIN)"
-	lipo -verify_arch x86_64 "$(BIN)"
+	lipo "$(BIN)" -verify_arch arm64
+	lipo "$(BIN)" -verify_arch x86_64
 	codesign --verify --deep --strict --all-architectures "$(APP)"
 
 package: test $(DMG)
