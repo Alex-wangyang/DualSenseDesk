@@ -4,6 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 Forgot which shortcut connects your DualSense to your console, tablet, or Mac? Plug the controller into your Mac with a USB data cable. DualSense Desk reads its four saved Bluetooth pairing slots. Give each address a name once, and the app will recognize it the next time it appears, even on another controller.
 
+![Paired Devices showing the four saved slots on a sample DualSense](docs/images/paired-devices.png)
 
 ## Read your pairings
 
@@ -15,7 +16,12 @@ To change a pairing, use the controller's own pairing shortcut, then plug it bac
 
 ## See and test your controllers
 
+| Select a controller | Test live input |
+| --- | --- |
+| [![Controller gallery with a rotatable DualSense](docs/images/controllers.png)](docs/images/controllers.png) | [![Input Test with a two-dimensional button diagram](docs/images/input-test.png)](docs/images/input-test.png) |
+| Browse controllers, rotate the model, set its finish, and check connection and reported battery level. | Press buttons, move sticks, squeeze triggers, or touch the pad to see the input. Available readings depend on the USB or Bluetooth report. |
 
+Screenshots use fictional device names and simulated controller input. The interface is available in English and Simplified Chinese, with system, light, and dark appearance settings.
 
 ## Install
 
