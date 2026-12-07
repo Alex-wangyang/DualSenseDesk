@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+<key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>en</string></array>
+<key>CFBundleIdentifier</key><string>local.dualsensedesk.app</string>
+<key>CFBundleExecutable</key><string>DualSenseDesk</string>
+<key>CFBundleName</key><string>DualSenseDesk</string>
+<key>CFBundleDisplayName</key><string>DualSense 手柄台</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon.icns</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleShortVersionString</key><string>0.6.1</string>
+<key>CFBundleVersion</key><string>8</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>用于识别你选择的 DualSense 手柄是否通过蓝牙重新连接到本机。</string>
+<key>GCSupportsControllerUserInteraction</key><true/>
+</dict></plist>

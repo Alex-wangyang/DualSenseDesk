@@ -1,0 +1,53 @@
+name: Build and test on macOS
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check revision, run tests and package the universal app
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          make -j2 package
+      - name: Record release provenance
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, plistlib, subprocess
+          build = pathlib.Path("build")
+          info = plistlib.loads((build / "DualSenseDesk.app/Contents/Info.plist").read_bytes())
+          version = info["CFBundleShortVersionString"]
+          dmg = build / f"DualSenseDesk-{version}-universal.dmg"
+          manifest = {
+              "app": "DualSense Desk",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "version": version,
+              "build": info["CFBundleVersion"],
+              "commit": os.environ["GITHUB_SHA"],
+              "workflow_run": f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              "deployment_target": info["LSMinimumSystemVersion"],
+              "architectures": ["arm64", "x86_64"],
+              "swift": subprocess.check_output(["xcrun", "swiftc", "--version"], text=True).strip(),
+              "asset": dmg.name,
+              "sha256": hashlib.sha256(dmg.read_bytes()).hexdigest(),
+          }
+          (build / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: DualSenseDesk-universal
+          if-no-files-found: error
+          path: |
+            build/DualSenseDesk-*-universal.dmg
+            build/DualSenseDesk-*-universal.dmg.sha256
+            build/release-manifest.json

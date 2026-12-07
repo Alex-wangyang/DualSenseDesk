@@ -1,0 +1,4 @@
+build/
+.DS_Store
+# Local gallery prototypes can contain personal pairing addresses.
+design/
